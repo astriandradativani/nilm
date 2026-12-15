@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tesis NILM universitaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE  documento académico explicativo, sobrio y denso, para leer y consultar
+   IDEA   la pantalla de un analizador de redes: una línea agregada que esconde capas
+   PICTURE un día sintético de un edificio: curva agregada, capas por categoría y alertas
+   COLOUR blanco y negro con un campo de menta; la menta marca la climatización y el contexto
+   TYPE   Space Grotesk 700 para títulos + Inter para texto
+   LAYOUT banda de menta con título y cifras; debajo el gráfico a todo el ancho; en teléfono, apilado */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f0e);--ink:light-dark(#111312,#eef2ef);--mute:light-dark(#5b605d,#a7aeaa);--rule:light-dark(#d9dcda,#2a2f2c);--mint:light-dark(#b8f5d0,#123a28);--mintink:light-dark(#0b3d26,#b8f5d0);--clima:light-dark(#1f9d63,#6fe0a6);--panel:light-dark(#f4f6f5,#151917);--c1:light-dark(#2b2e2c,#c9cfcb);--c2:light-dark(#b9bdbb,#4b524e);--c3:light-dark(#7c817e,#7f8783)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,3.2vw,36px);text-wrap:balance;margin-bottom:14px}
+h3{font-size:19px;margin:26px 0 8px}
+p{margin:0 0 14px;max-width:70ch}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:360px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll,pre{overflow-x:auto}
+.small{font-size:14px;color:var(--mute)}
+.eq{font-family:"Space Grotesk",Inter,sans-serif;font-size:19px;background:var(--panel);border-left:0;border-radius:8px;padding:14px 18px;margin:10px 0 16px;overflow-x:auto;white-space:nowrap}
+.eq i{font-family:Inter,serif;font-style:italic}
+.tag{display:inline-block;font-size:13px;font-weight:600;background:var(--mint);color:var(--mintink);border-radius:6px;padding:2px 8px;margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 44px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:12.5px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+nav{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .row{display:flex;gap:4px 18px;overflow-x:auto;padding:12px max(5vw,16px);font-size:14.5px;font-weight:500;white-space:nowrap}
+nav a{text-decoration:none;color:var(--mute);padding:6px 0;flex:none}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+</style>
+<nav aria-label="Secciones"><div class="row">
+<a href="#inicio">Inicio</a><a href="#bases">Bases eléctricas</a><a href="#nilm">Qué es NILM</a><a href="#dificultad">Por qué es difícil</a><a href="#contexto">Contexto y anomalías</a><a href="#propuesta">Formulación</a><a href="#medidores">Medidores</a><a href="#marco">Marco de modelado</a><a href="#aporte">Aporte</a><a href="#ruta">Hoja de ruta</a><a href="#pendientes">Pendientes</a><a href="#glosario">Glosario</a><a href="#refs">Referencias</a>
+</div></nav>
+
+<style>
+.hero{background:var(--mint);color:var(--mintink)}
+.hero h1{font-size:clamp(34px,5vw,54px);max-width:18ch;text-wrap:balance}
+.hero .sub{font-size:15px;margin:14px 0 0;max-width:80ch;opacity:.9}
+.hero .lead{font-size:18px;margin-top:16px;max-width:62ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:18px;margin-top:26px}
+.kpi b{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(30px,4vw,42px);line-height:1;white-space:nowrap}
+.kpi span{font-size:14px}
+</style>
+<header class="band hero" id="inicio"><div class="wrap">
+<h1>Qué está encendido, y si debería estarlo</h1>
+<p class="sub">Tesis doctoral: «Algoritmos de extracción y clasificación de firmas eléctricas para la identificación no intrusiva de cargas en edificios universitarios». Astri Edith Andrada Tivani. Doctorado en Ciencias de la Ingeniería, UNRC. GEA, IITEMA (CONICET–UNRC).</p>
+<p class="lead">Con un solo medidor por edificio, reconocer qué tipos de equipos funcionan en cada momento y señalar cuándo ese uso no se justifica por el horario o el clima, para que la universidad cambie hábitos y gaste menos.</p>
+<div class="kpis" aria-live="polite">
+<div class="kpi"><b id="k-total">0 kWh</b><span>energía del día simulado</span></div>
+<div class="kpi"><b id="k-evit">0 kWh</b><span>energía en uso inadecuado</span></div>
+<div class="kpi"><b id="k-horas">0 h</b><span>horas con al menos una alerta</span></div>
+</div>
+</div></header>
+
+<style>
+.demo{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px 36px;align-items:start}
+@media(max-width:900px){.demo{grid-template-columns:minmax(0,1fr)}}
+.ctrl{background:var(--panel);border-radius:12px;padding:18px}
+.ctrl label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:15px}
+.ctrl input[type=checkbox]{width:20px;height:20px;accent-color:var(--clima);flex:none}
+.ctrl input[type=range]{width:100%;accent-color:var(--clima);height:44px}
+.ctrl .t{display:flex;justify-content:space-between;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:10px 0 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.alerts{list-style:none;padding:0;margin:14px 0 0;font-size:15px}
+.alerts li{padding:8px 0;border-top:1px solid var(--rule)}
+.alerts li b{font-weight:600}
+#fig text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font:13px Inter,sans-serif;fill:var(--mute)}
+</style>
+<section class="band" aria-labelledby="demo-t"><div class="wrap">
+<h2 id="demo-t">El problema en un día de un edificio</h2>
+<p>El medidor solo ve la suma. La tesis busca recuperar las capas que forman esa suma y juzgar cada una según la temperatura exterior, la hora y el calendario. Mové los controles y mirá qué alertas aparecen.</p>
+<div class="demo">
+<div>
+<div class="fig" id="fig"><svg id="chart" role="img" aria-label="Potencia de un edificio a lo largo de un día, por categoría de carga"></svg></div>
+<div class="legend" id="legend"></div>
+<p class="small" style="margin-top:8px">Datos sintéticos generados con fines didácticos; no son mediciones de la UNRC.</p>
+</div>
+<div class="ctrl">
+<div class="t"><span>Temperatura media del día</span><span id="tval">20 °C</span></div>
+<input type="range" id="temp" min="2" max="34" value="20" aria-label="Temperatura media del día">
+<label><input type="checkbox" id="pcn" checked>Computadoras encendidas de noche</label>
+<label><input type="checkbox" id="hab">Aire acondicionado encendido por costumbre</label>
+<label><input type="checkbox" id="cal">Calefactor eléctrico en oficinas</label>
+<label><input type="checkbox" id="med">Ver solo lo que ve el medidor</label>
+<ul class="alerts" id="alerts"></ul>
+</div>
+</div>
+</div></section>
+
+<style>
+.alt{background:var(--panel)}
+.defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 28px;margin-top:8px}
+.defs div{border-top:2px solid var(--ink);padding-top:10px}
+.defs b{font-family:"Space Grotesk",sans-serif;font-size:18px;display:block;margin-bottom:4px}
+.defs p{font-size:15px;margin:0}
+</style>
+<section class="band alt" id="bases"><div class="wrap">
+<span class="tag">1 · Desde cero</span>
+<h2>Las magnitudes eléctricas que dejan huella</h2>
+<p>Cada equipo consume energía de una manera característica. Esa manera, medida desde afuera, es su firma eléctrica. Para leerla hacen falta pocas magnitudes.</p>
+<div class="defs">
+<div><b>Potencia activa (P)</b><p>La que realmente se convierte en calor, luz o trabajo. Se mide en W o kW y es la que se paga como energía (kWh).</p></div>
+<div><b>Potencia reactiva (Q)</b><p>La que oscila entre la red y los campos magnéticos de motores y transformadores sin hacer trabajo útil. Se mide en var. Un calefactor resistivo casi no la tiene; un compresor sí.</p></div>
+<div><b>Potencia aparente y factor de potencia</b><p>S combina P y Q. El factor de potencia (FP = P/S) dice qué parte de la potencia es útil: cerca de 1 en cargas resistivas, menor en cargas con motores.</p></div>
+<div><b>Armónicos y THD</b><p>Las fuentes electrónicas (PC, LED, variadores) deforman la corriente. Esa deformación se descompone en armónicos; el THD resume cuánta hay en un solo porcentaje.</p></div>
+<div><b>Estado estacionario y transitorio</b><p>El estacionario es el consumo estable con el equipo funcionando; el transitorio, el arranque o la parada. Los motores tienen picos de arranque característicos.</p></div>
+<div><b>Resolución temporal</b><p>Cada cuánto se mide. Con miles de muestras por segundo se ve la forma de onda; con un valor cada 15 minutos solo se ven promedios.</p></div>
+</div>
+<h3>Por qué estas magnitudes distinguen equipos</h3>
+<p>Hart, en el trabajo que fundó el área, mostró que un cambio simultáneo en P y en Q identifica a un equipo mejor que P sola: su ejemplo es una heladera que, al arrancar, suma unos 250 W y 200 var [1]. Trabajos posteriores agregaron la forma de onda, los armónicos y los transitorios como firmas [2], [3]. Qué firma se puede usar depende de la resolución de la medición: las de estado estacionario necesitan poca frecuencia de muestreo y las transitorias o armónicas, mucha [4].</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Tipo de carga</th><th>Ejemplos en la universidad</th><th>Huella esperada</th></tr></thead>
+<tbody>
+<tr><td>Resistiva</td><td>Calefactores, pavas, hornos</td><td>Escalón de P con Q casi nula y FP cercano a 1</td></tr>
+<tr><td>Con motor (inductiva)</td><td>Compresores de aire acondicionado, bombas, ventiladores</td><td>P y Q a la vez, pico de arranque, FP menor que 1</td></tr>
+<tr><td>Electrónica</td><td>Computadoras, iluminación LED, aires inverter</td><td>THD de corriente alto; consumo que varía en forma continua</td></tr>
+</tbody></table></div>
+<p class="small" style="margin-top:10px">La tabla resume comportamientos típicos; cada equipo real puede apartarse de ellos.</p>
+</div></section>
+
+<section class="band" id="nilm"><div class="wrap">
+<span class="tag">2 · El método</span>
+<h2>Monitoreo no intrusivo de cargas (NILM)</h2>
+<div class="cols">
+<div>
+<p>El NILM estima qué hace cada carga a partir de una única medición agregada, sin instalar un sensor por equipo [1]. Formalmente, la potencia medida en el punto central es la suma de los aportes de cada carga más el ruido:</p>
+<div class="eq"><i>P</i>(<i>t</i>) = Σ<sub><i>k</i></sub> <i>s<sub>k</sub></i>(<i>t</i>) · <i>p<sub>k</sub></i>(<i>t</i>) + <i>ε</i>(<i>t</i>)</div>
+<p>donde <i>s<sub>k</sub></i>(<i>t</i>) es el estado de la carga <i>k</i> (apagada, encendida o un estado intermedio) y <i>p<sub>k</sub></i>(<i>t</i>) su potencia. El problema es inverso: se conoce <i>P</i> y hay que deducir los <i>s<sub>k</sub></i> y los <i>p<sub>k</sub></i>. Tiene muchas soluciones posibles, y por eso hacen falta firmas, restricciones y contexto.</p>
+<h3>Tres preguntas distintas</h3>
+<p><b>Desagregación:</b> cuánta energía consume cada carga. <b>Detección de eventos:</b> en qué instante cambia de estado. <b>Clasificación:</b> qué carga es la que está activa. Cada una tiene datos y métricas propias; en esta tesis el centro es la tercera, aplicada a categorías de carga.</p>
+</div>
+<div>
+<h3 style="margin-top:0">Las etapas de un sistema NILM</h3>
+<ol style="padding-left:20px;margin:0 0 14px">
+<li>Adquisición: tensión, corriente o potencias, a la resolución que permita el medidor.</li>
+<li>Preprocesamiento: limpieza, huecos, normalización por tensión y filtrado.</li>
+<li>Detección de eventos: algoritmos como CUSUM o la razón de verosimilitud generalizada [5].</li>
+<li>Extracción de características: firmas de estado estacionario, transitorias o tiempo-frecuencia [4].</li>
+<li>Clasificación o desagregación: reglas, árboles, k-NN, DTW, modelos de Markov o redes neuronales [5], [6].</li>
+</ol>
+<h3>Familias de métodos</h3>
+<p>Los modelos ocultos de Markov factoriales tratan cada equipo como una máquina de estados [6]. Las redes neuronales profundas aprenden la relación entre la señal agregada y la de cada equipo [7]. Los métodos con transformada wavelet, la línea previa de la autora, separan la señal en escalas de tiempo y frecuencia: se usaron para descomponer el consumo en usos finales [9] y, con filtros wavelet fijos en lugar de aprendidos, para clasificar varias cargas simultáneas con menos datos de entrenamiento [8].</p>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="dificultad"><div class="wrap">
+<span class="tag">3 · El desafío</span>
+<h2>Por qué un edificio universitario no es una casa</h2>
+<p>La mayor parte del NILM se desarrolló para viviendas: pocos equipos, monofásicos, con potencias bien distintas. Un edificio universitario cambia casi todas esas condiciones.</p>
+<div class="cols">
+<div>
+<h3 style="margin-top:0">Lo que dice la evidencia</h3>
+<p>Un sistema NILM instalado en tres edificios comerciales en gran medida no logró identificar cargas específicas. Los autores lo atribuyeron a tres factores: la cantidad y complejidad de las cargas, la dificultad de interpretar cambios pequeños de potencia y la imposibilidad de identificar cargas que funcionan en forma continua [10]. Ya en 1996, en un edificio de oficinas y laboratorios, se detectaron equipos de climatización por cambios de potencia estacionaria y por patrones de arranque, y se advirtió que con datos cada 15 a 60 minutos no alcanza para separar cargas variables [11].</p>
+<p>En sistemas trifásicos comerciales e industriales el NILM no alcanzó el éxito obtenido en viviendas monofásicas [12]. Con cargas trifásicas reales (enfriadoras y motores de inducción), la corriente y los armónicos resultaron las características más eficaces [13], y la industria plantea sus propios problemas de cargas grandes y procesos continuos [14].</p>
+</div>
+<div>
+<h3 style="margin-top:0">Las dificultades, una por una</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Dificultad</th><th>Consecuencia para la tesis</th></tr></thead>
+<tbody>
+<tr><td>Decenas o cientos de cargas simultáneas</td><td>Se trabaja con categorías, no con equipos individuales</td></tr>
+<tr><td>Equipos iguales o parecidos (muchas PC)</td><td>No se distinguen entre sí; sí su conjunto</td></tr>
+<tr><td>Cargas que nunca se apagan</td><td>Se tratan como carga base y se vigila su nivel</td></tr>
+<tr><td>Sistemas trifásicos</td><td>Se analiza cada fase por separado</td></tr>
+<tr><td>Resolución limitada del medidor</td><td>Lo observable se define antes de elegir el método</td></tr>
+<tr><td>Falta de datos etiquetados de edificios</td><td>El relevamiento y el laboratorio aportan la verdad de campo</td></tr>
+</tbody></table></div>
+<p class="small" style="margin-top:10px">Un antecedente alentador: con P y Q trifásicas cada 1 s en un edificio comercial se extrajeron 52 perfiles de equipos sin supervisión [15].</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="contexto"><div class="wrap">
+<span class="tag">4 · La otra mitad</span>
+<h2>Contexto: la temperatura, la hora y el calendario</h2>
+<div class="cols">
+<div>
+<p>Saber que el aire acondicionado está encendido no alcanza: hay que saber si debería estarlo. Para eso existe otra línea de investigación, el modelado inverso del consumo de edificios, que relaciona la energía con la temperatura exterior y los horarios.</p>
+<h3>Modelos con punto de quiebre</h3>
+<p>El consumo es constante hasta cierta temperatura y luego crece linealmente. Con tres parámetros, para calefacción:</p>
+<div class="eq"><i>E</i> = <i>β</i><sub>0</sub> + <i>β</i><sub>1</sub> (<i>τ</i> − <i>T</i>)<sup>+</sup></div>
+<p><i>β</i><sub>0</sub> es la carga base, <i>β</i><sub>1</sub> la pendiente y <i>τ</i> la temperatura de quiebre; (·)<sup>+</sup> vale cero si el argumento es negativo. El modelo de cinco parámetros agrega una rama de refrigeración por encima de una segunda temperatura. Estos modelos separan consumo de calefacción, de refrigeración y carga base, y se aplicaron con datos mensuales a once edificios de oficinas [16].</p>
+<p>Con datos horarios y un indicador de horario laboral, los mismos modelos y los árboles de regresión detectan anomalías: en 14 a 16 de 35 edificios de oficinas no había diferencia efectiva entre el consumo en horario laboral y fuera de él, y en 32 de 35 la temperatura de quiebre de refrigeración era menor que la de calefacción, señal de calefacción y refrigeración simultáneas [17].</p>
+</div>
+<div>
+<h3 style="margin-top:0">Anomalías que se pueden detectar</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Anomalía</th><th>Lectura en la universidad</th></tr></thead>
+<tbody>
+<tr><td>Sin diferencia entre horario laboral y no laboral</td><td>Equipos encendidos toda la noche</td></tr>
+<tr><td>Refrigeración con temperatura exterior baja</td><td>Aire acondicionado en días frescos</td></tr>
+<tr><td>Quiebre de refrigeración por debajo del de calefacción</td><td>Calefactor y aire funcionando a la vez</td></tr>
+</tbody></table></div>
+<p class="small" style="margin-top:8px">Adaptado de las anomalías descritas en [17].</p>
+<h3>La trampa del calendario académico</h3>
+<p>En una universidad, los recesos coinciden con los meses de más frío y de más calor. El consumo baja por vacancia y no por clima, y eso distorsiona la temperatura de quiebre: en una escuela, los períodos sin clases alteraron su estimación [18]. Por eso el calendario entra como variable. Cuando la serie de datos es corta, los modelos híbridos que combinan facturas mensuales con unas pocas semanas de datos horarios son una alternativa [19].</p>
+<p>Del lado del NILM, la información temporal también ayuda: los patrones de uso por hora y la actividad reciente mejoran la identificación [20], [21].</p>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="propuesta"><div class="wrap">
+<span class="tag">5 · La propuesta</span>
+<h2>Formulación: dos capas</h2>
+<p class="small">Propuesta en discusión, pendiente de revisión y aprobación por los directores.</p>
+<div class="cols">
+<div>
+<h3 style="margin-top:6px">Capa 1: NILM por categoría</h3>
+<p>Las cargas se agrupan en <i>K</i> categorías: climatización, calefacción resistiva, informática, iluminación y carga base. A partir de <i>P</i>, <i>Q</i>, FP y THD por fase se estima el estado de cada una:</p>
+<div class="eq"><i>ŝ<sub>k</sub></i>(<i>t</i>) ∈ {0, 1, …},  <i>k</i> = 1, …, <i>K</i></div>
+<p>Es una clasificación multietiqueta, porque varias categorías están activas a la vez. La detección de eventos entra como etapa previa solo si la resolución lo permite. La energía por categoría es una salida secundaria, para cuantificar el costo.</p>
+<h3>Capa 2: evaluación según el contexto</h3>
+<p>Con el contexto <i>c</i>(<i>t</i>) = [temperatura exterior, hora, tipo de día, ocupación], cada categoría tiene un conjunto de contextos admisibles <i>C<sub>k</sub></i>. Se emite una alerta cuando</p>
+<div class="eq"><i>a<sub>k</sub></i>(<i>t</i>) = 1  si  <i>ŝ<sub>k</sub></i>(<i>t</i>) = 1  y  <i>c</i>(<i>t</i>) ∉ <i>C<sub>k</sub></i></div>
+<p>Una ventaja: la capa 2 funciona aunque la capa 1 sea imperfecta. La carga base nocturna se vigila sin identificar ninguna PC en particular.</p>
+</div>
+<div>
+<h3 style="margin-top:6px">Cómo se va a evaluar</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Métrica</th><th>Qué mide</th></tr></thead>
+<tbody>
+<tr><td>F1 por categoría</td><td>Acierto del estado, informado por categoría y no solo en promedio</td></tr>
+<tr><td>Precisión de las alertas</td><td>Proporción de alertas verdaderas; las falsas alarmas restan credibilidad</td></tr>
+<tr><td>Retardo de detección</td><td>Tiempo hasta marcar un uso inadecuado</td></tr>
+<tr><td>Error de energía</td><td>Secundario: energía atribuida al uso inadecuado</td></tr>
+</tbody></table></div>
+<h3>Verdad de campo y partición</h3>
+<p>El relevamiento de estudiantes dice qué equipos hay, pero no cuándo están encendidos; hay que completarlo con registros de horarios, ensayos de encendido y apagado y submedición puntual con el analizador portátil. La partición de datos para entrenar y evaluar será por período y, cuando haya varios edificios, por edificio, para medir la generalización.</p>
+<h3>Usos excluidos</h3>
+<p>El modelo no está pensado para controlar o desconectar cargas, para respuesta a la demanda, para diagnóstico de fallas de equipos individuales, para facturación ni para gestión de redes de distribución.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="medidores"><div class="wrap">
+<span class="tag">6 · Observabilidad</span>
+<h2>Lo que cada medidor deja ver</h2>
+<p>Antes de elegir un método hay que saber qué magnitudes y qué resolución entregan los medidores. Esta es la información verificada en la documentación de los fabricantes.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Equipo</th><th>Magnitudes</th><th>Resolución</th><th>Limitaciones</th></tr></thead>
+<tbody>
+<tr><td>Siemens SENTRON PAC3200 (fijo, en tablero)</td><td>Por fase: V, I, S, P, Q, FP y THD-R de tensión y corriente; promedios de demanda de P y Q</td><td>Medición permanente; actualización de 330 a 3000 ms configurable por Modbus TCP (puerto 502); demanda de 1 a 60 min</td><td>Sin armónicos individuales ni formas de onda; sin registro interno; la resolución de los datos guardados depende del sistema que lo lee [26]</td></tr>
+<tr><td>Circutor MYeBOX-1500 (portátil)</td><td>Parámetros eléctricos, armónicos hasta el orden 50, formas de onda en cada período de registro y con eventos y transitorios</td><td>Registro desde 1 s</td><td>Discontinuado (equivalente: MYeBOX-1500-4G); tasa de muestreo no informada en la ficha técnica [27]</td></tr>
+<tr><td>Laboratorio del GEA</td><td>Formas de onda completas en condiciones controladas</td><td>Alta frecuencia</td><td>No es el edificio real; sirve para caracterizar firmas</td></tr>
+</tbody></table></div>
+<p class="small" style="margin-top:10px">El laboratorio cuenta con el sistema Chroma C8000 EVSE, que emula cargas y la red, y con bancos de motores de inducción de 5,5 kW de eficiencias IE1, IE3 e IE4, motores LSPMSM y un SynRM.</p>
+<h3>Qué categoría se puede ver con qué</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Caso</th><th>Firma esperada</th><th>Con el PAC3200 leído cada ≈1 s</th><th>Con promedios de 15 min</th></tr></thead>
+<tbody>
+<tr><td>Computadoras de noche</td><td>Carga base nocturna elevada y estable</td><td>Sí, como conjunto</td><td>Sí, como conjunto</td></tr>
+<tr><td>Aire acondicionado</td><td>Escalón de P con Q; THD alto si es inverter</td><td>Probable</td><td>Solo cruzado con temperatura</td></tr>
+<tr><td>Calefactor resistivo</td><td>Escalón de P con Q casi nula</td><td>Probable</td><td>Difícil</td></tr>
+<tr><td>Calefactor y aire a la vez</td><td>Ambas firmas superpuestas</td><td>A probar</td><td>Muy difícil</td></tr>
+</tbody></table></div>
+<p class="small" style="margin-top:10px">Estimación previa, a verificar con los datos. Donde la observabilidad no alcanza, se recurre a campañas con el analizador portátil, al laboratorio o se documenta el resultado negativo.</p>
+</div></section>
+
+<section class="band alt" id="marco"><div class="wrap">
+<span class="tag">7 · Método</span>
+<h2>El marco de modelado: finalidad, precisión y conocimientos</h2>
+<div class="cols">
+<div>
+<p>Antes de construir un modelo se definen su finalidad, la precisión que se espera y los conocimientos disponibles, porque un modelo solo sirve para el fin con el que se construyó [28]. La tesis organiza ese marco en un documento de preguntas guía.</p>
+</div>
+<div class="defs" style="margin-top:0">
+<div><b>Finalidad</b><p>Detectar usos inadecuados por categoría para informar a la gestión y cambiar hábitos.</p></div>
+<div><b>Precisión</b><p>Alertas confiables por categoría; no se busca exactitud en vatios por equipo.</p></div>
+<div><b>Conocimientos</b><p>Firmas eléctricas, modelado inverso, instrumentación y datos de campo.</p></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="aporte"><div class="wrap">
+<span class="tag">8 · Originalidad</span>
+<h2>Dónde está el vacío</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>NILM</th><th>Modelado inverso</th><th>Esta tesis</th></tr></thead>
+<tbody>
+<tr><td>Pregunta</td><td>Qué está encendido</td><td>Si el consumo es razonable</td><td>Qué está encendido y si debería estarlo</td></tr>
+<tr><td>Contexto</td><td>Casi nunca</td><td>Siempre</td><td>Siempre</td></tr>
+<tr><td>Nivel</td><td>Equipos, mayormente en viviendas</td><td>Edificio completo</td><td>Categorías de carga en edificios universitarios</td></tr>
+<tr><td>Validación</td><td>Conjuntos de datos públicos</td><td>Edificios de oficinas</td><td>Datos públicos, laboratorio y campo</td></tr>
+</tbody></table></div>
+<p style="margin-top:16px">Lo más cercano es la separación de la carga de un edificio de oficinas universitario en carga base, carga por ocupación y climatización, cada 15 minutos y con horarios, que permitió detectar luces encendidas de noche y calefactores eléctricos en oficinas cuando la bomba de calor no podía funcionar; la carga base resultó el 49,4 % del consumo total [22]. Otros trabajos en edificios académicos usaron datos del sistema de automatización en lugar de mediciones eléctricas [23], un esquema de regresión de baja complejidad en una institución educativa [24] o la desagregación de la carga térmica de refrigeración [25].</p>
+<h3>Aportes posibles</h3>
+<ol style="padding-left:20px">
+<li>Un marco integrado de NILM por categoría con evaluación según el contexto.</li>
+<li>Un mapa de observabilidad: qué se puede detectar con cada resolución, incluidos los resultados negativos.</li>
+<li>La distinción entre calefacción resistiva y climatización con baja resolución, apoyada en firmas caracterizadas en laboratorio.</li>
+<li>El calendario académico como variable explícita del modelo.</li>
+<li>Un conjunto de datos etiquetado de un edificio universitario argentino; no se conocían conjuntos comparables para edificios comerciales [10].</li>
+</ol>
+<p class="small">Opciones a discutir con los directores; no son decisiones tomadas.</p>
+</div></section>
+
+<style>
+.tl{list-style:none;padding:0;margin:8px 0 0}
+.tl li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 18px;padding:12px 0;border-top:1px solid var(--rule)}
+.tl b{font-family:"Space Grotesk",sans-serif;font-size:20px;white-space:nowrap}
+.tl .bar{height:8px;border-radius:4px;background:var(--rule);margin-top:6px;position:relative}
+.tl .bar span{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--clima)}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="ruta"><div class="wrap">
+<span class="tag">9 · Plan</span>
+<h2>Hoja de ruta y validación en tres etapas</h2>
+<p>La validación avanza de lo controlado a lo real: conjuntos de datos públicos, laboratorio y medidores instalados en la UNRC. Las barras muestran cada etapa del cronograma del plan sobre los 60 meses del doctorado.</p>
+<ul class="tl" id="tl"></ul>
+</div></section>
+
+<section class="band" id="pendientes"><div class="wrap">
+<span class="tag">10 · Lo que falta</span>
+<h2>Pendientes para empezar el modelado</h2>
+<div class="cols">
+<div>
+<h3 style="margin-top:0">Datos y medición</h3>
+<ul style="padding-left:20px">
+<li>Variables, resolución y período de los datos del edificio disponible.</li>
+<li>Cómo y cada cuánto se leen hoy los PAC3200 de la UNRC, y qué se guarda.</li>
+<li>Ubicación de cada medidor y qué circuitos alimenta (esquema unifilar).</li>
+<li>Tasa de muestreo del MYeBOX-1500, según su manual de instrucciones.</li>
+</ul>
+</div>
+<div>
+<h3 style="margin-top:0">Contexto y validación</h3>
+<ul style="padding-left:20px">
+<li>Temperatura exterior del mismo período, con fuente y resolución.</li>
+<li>Calendario académico y horarios de uso del edificio.</li>
+<li>Relevamiento de equipos por parte de estudiantes.</li>
+<li>Cuadro tarifario para traducir el consumo a costo.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="glosario"><div class="wrap">
+<span class="tag">Referencia</span>
+<h2>Glosario</h2>
+<div class="defs">
+<div><b>NILM</b><p>Monitoreo no intrusivo de cargas: inferir el comportamiento de cada carga desde una medición agregada.</p></div>
+<div><b>Firma eléctrica</b><p>Conjunto de rasgos medibles que caracterizan a una carga: escalones de P y Q, armónicos, transitorios, forma de onda.</p></div>
+<div><b>Punto de medición central</b><p>Lugar donde se mide la suma de muchas cargas, como el tablero general de un edificio.</p></div>
+<div><b>Cargas heterogéneas</b><p>Cargas de naturaleza eléctrica distinta que funcionan a la vez: motores, resistencias, electrónica.</p></div>
+<div><b>Carga base</b><p>Consumo que permanece cuando el edificio está vacío.</p></div>
+<div><b>Temperatura de quiebre</b><p>Temperatura exterior a partir de la cual el consumo de climatización empieza a crecer.</p></div>
+<div><b>Observabilidad</b><p>Lo que es posible inferir con una resolución y unas magnitudes dadas.</p></div>
+<div><b>Verdad de campo</b><p>Registro independiente del estado real de las cargas, contra el que se evalúa el modelo.</p></div>
+<div><b>THD-R</b><p>Distorsión armónica total referida al valor eficaz total de la señal, como la informa el PAC3200.</p></div>
+</div>
+</div></section>
+
+<style>
+.refs{padding-left:2.6em;font-size:14.5px;columns:2 420px;column-gap:44px}
+.refs li{margin-bottom:8px;break-inside:avoid;overflow-wrap:anywhere}
+footer{background:var(--ink);color:var(--bg)}
+footer p{max-width:none;margin:0 0 6px;font-size:14.5px}
+</style>
+<section class="band" id="refs"><div class="wrap">
+<h2>Referencias</h2>
+<ol class="refs">
+<li>G. W. Hart, “Nonintrusive appliance load monitoring,” <i>Proc. IEEE</i>, vol. 80, no. 12, pp. 1870–1891, 1992.</li>
+<li>M. Dong, P. C. M. Meira, W. Xu y C. Y. Chung, “Non-intrusive signature extraction for major residential loads,” <i>IEEE Trans. Smart Grid</i>, vol. 4, pp. 1421–1430, 2013, doi: 10.1109/TSG.2013.2245926.</li>
+<li>Y. Zhang, C. Lin, Z. Shao y B. Liu, “A non-intrusive identification method of harmonic source loads for industrial users,” <i>IEEE Trans. Power Del.</i>, vol. 37, pp. 4358–4369, 2022, doi: 10.1109/TPWRD.2022.3168835.</li>
+<li>N. Sadeghianpourhamami, J. Ruyssinck, D. Deschrijver, T. Dhaene y C. Develder, “Comprehensive feature selection for appliance classification in NILM,” <i>Energy Build.</i>, vol. 151, pp. 98–106, 2017, doi: 10.1016/j.enbuild.2017.06.042.</li>
+<li>H. Liu, <i>Non-intrusive Load Monitoring: Theory, Technologies and Applications</i>. Singapur: Springer y Science Press, 2020, doi: 10.1007/978-981-15-1860-7.</li>
+<li>R. Bonfigli y S. Squartini, <i>Machine Learning Approaches to Non-Intrusive Load Monitoring</i>. Cham: Springer (SpringerBriefs in Energy), 2020, doi: 10.1007/978-3-030-30782-0.</li>
+<li>J. Kelly y W. Knottenbelt, “Neural NILM: Deep neural networks applied to energy disaggregation,” en <i>Proc. 2nd ACM Int. Conf. Embedded Syst. Energy-Efficient Built Environ.</i>, 2015, pp. 55–64.</li>
+<li>E. L. de Aguiar, L. da S. Nolasco, A. E. Lazzaretti, D. R. Pipa y H. S. Lopes, “ST-NILM: A wavelet scattering-based architecture for feature extraction and multilabel classification in NILM signals,” <i>IEEE Sensors J.</i>, vol. 24, no. 7, pp. 10540–10550, 2024, doi: 10.1109/JSEN.2024.3360188.</li>
+<li>F. J. Ferrández-Pastor, J. M. García-Chamizo, V. Romacho-Agud y F. Flórez-Revuelta, “Using wavelet transform to disaggregate electrical power consumption into the major end-uses,” en <i>Lecture Notes in Computer Science</i>, Springer, 2014, doi: 10.1007/978-3-319-13102-3_45.</li>
+<li>A. Meier y D. Cautley, “Practical limits to the use of non-intrusive load monitoring in commercial buildings,” <i>Energy Build.</i>, vol. 251, 111308, 2021, doi: 10.1016/j.enbuild.2021.111308.</li>
+<li>L. K. Norford y S. B. Leeb, “Non-intrusive electrical load monitoring in commercial buildings based on steady-state and transient load-detection algorithms,” <i>Energy Build.</i>, vol. 24, pp. 51–64, 1996, doi: 10.1016/0378-7788(95)00958-2.</li>
+<li>B. Gowrienanthan et al., “Deep learning based non-intrusive load monitoring for a three-phase system,” <i>IEEE Access</i>, vol. 11, pp. 49337–49349, 2023, doi: 10.1109/ACCESS.2023.3276475.</li>
+<li>O. Al-Khadher et al., “Non-intrusive load monitoring based on bagging decision trees and the selective features for commercial building loads,” en <i>2022 IEEE Int. Conf. Power Energy (PECon)</i>, pp. 293–298, 2022, doi: 10.1109/PECon54459.2022.9988836.</li>
+<li>G. Tanoni, E. Principi y S. Squartini, “Non-intrusive load monitoring in industrial settings: A systematic review,” <i>Renew. Sustain. Energy Rev.</i>, vol. 202, 114703, 2024.</li>
+<li>K. Brucke et al., “A non-intrusive load monitoring approach for very short-term power predictions in commercial buildings,” <i>Appl. Energy</i>, vol. 292, 116860, 2021, doi: 10.1016/j.apenergy.2021.116860.</li>
+<li>D.-W. Kim, K.-U. Ahn, H. Shin y S.-E. Lee, “Simplified weather-related building energy disaggregation and change-point regression: Heating and cooling energy use perspective,” <i>Buildings</i>, vol. 12, 1717, 2022, doi: 10.3390/buildings12101717.</li>
+<li>H. B. Gunay, W. Shen, G. Newsham y A. Ashouri, “Detection and interpretation of anomalies in building energy use through inverse modeling,” <i>Sci. Technol. Built Environ.</i>, vol. 25, no. 4, pp. 488–503, 2019, doi: 10.1080/23744731.2019.1565550.</li>
+<li>Q. Meng et al., “Change-point multivariable quantile regression to explore effect of weather variables on building energy consumption and estimate base temperature range,” <i>Sustain. Cities Soc.</i>, vol. 53, 101900, 2020, doi: 10.1016/j.scs.2019.101900.</li>
+<li>B. Abushakra y M. T. Paulus, “An hourly hybrid multi-variate change-point inverse model using short-term monitored data for annual prediction of building energy performance, part II: Methodology (1404-RP),” <i>Sci. Technol. Built Environ.</i>, vol. 22, no. 7, pp. 984–995, 2016, doi: 10.1080/23744731.2016.1215199.</li>
+<li>P. A. Schirmer, I. Mporas y A. Sheikh-Akbari, “Robust energy disaggregation using appliance-specific temporal contextual information,” <i>EURASIP J. Adv. Signal Process.</i>, vol. 2020, art. 3, 2020, doi: 10.1186/s13634-020-0664-y.</li>
+<li>S. Welikala, C. Dinesh, M. P. B. Ekanayake, R. I. Godaliyadda y J. Ekanayake, “Incorporating appliance usage patterns for non-intrusive load monitoring and load forecasting,” <i>IEEE Trans. Smart Grid</i>, vol. 10, no. 1, pp. 448–461, 2019.</li>
+<li>E. Marrasso, C. Roselli, G. Pallotta, A. Capozzoli, G. Buscemi y M. S. Piscitelli, “Novel load-breakdown methodology for a university office building,” <i>Energy Build.</i>, vol. 351, 116746, 2026, doi: 10.1016/j.enbuild.2025.116746.</li>
+<li>N. Zaeri, A. Ashouri, H. B. Gunay y T. Abuimara, “Disaggregation of electricity and heating consumption in commercial buildings with building automation system data,” <i>Energy Build.</i>, vol. 258, 2022, doi: 10.1016/j.enbuild.2021.111791.</li>
+<li>P. M. Devie, S. Kalyani, P. S. Manoharan y V. Chandra, “Low complexity energy disaggregation algorithm for non-intrusive load monitoring,” <i>Electr. Power Compon. Syst.</i>, vol. 53, no. 13, 2025.</li>
+<li>Z. Xiao, W. Gang, J. Yuan, Y. Zhang y C. Fan, “Cooling load disaggregation using a NILM method based on random forest for smart buildings,” <i>Sustain. Cities Soc.</i>, vol. 74, 103202, 2021, doi: 10.1016/j.scs.2021.103202.</li>
+<li>Siemens AG, <i>SENTRON PAC3200: Manual de producto</i>, ed. 02/2008, A5E01168664C-02.</li>
+<li>CIRCUTOR, SAU, <i>MYeBOX-1500: Ficha técnica</i>, código M84033.</li>
+<li>N. Roqueiro, <i>Modelos: qué son, para qué sirven y para qué no sirven</i>. Río Cuarto: UniRío Editora, 2026, ISBN 978-987-688-693-2.</li>
+</ol>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p><b>Astri Edith Andrada Tivani</b> · Doctorado en Ciencias de la Ingeniería, Universidad Nacional de Río Cuarto · Grupo de Electrónica Aplicada (GEA), IITEMA (CONICET–UNRC)</p>
+<p>Documento de trabajo para explicar el tema de tesis. Las secciones de formulación, aportes y observabilidad son propuestas en discusión con los directores.</p>
+</div></footer>
+
+<script>
+{
+const stages=[["1. Revisión bibliográfica",1,60],["2. Desarrollo exploratorio de algoritmos",1,20],["3. Relevamiento y datos reales",18,30],["4. Algoritmos de clasificación",26,40],["5. Validación experimental",36,48],["6. Desempeño y generalización",44,52],["7. Evaluación integral",50,56],["8. Redacción y publicaciones",52,60]];
+document.getElementById('tl').innerHTML=stages.map(s=>`<li><b>Mes ${s[1]}–${s[2]}</b><div>${s[0]}<div class="bar"><span style="left:${(s[1]-1)/60*100}%;width:${(s[2]-s[1]+1)/60*100}%"></span></div></div></li>`).join('');
+
+const cats=[{id:'base',n:'Carga base',v:'--c1'},{id:'ilu',n:'Iluminación',v:'--c2'},{id:'inf',n:'Informática',v:'--c3'},{id:'cli',n:'Climatización',v:'--clima'},{id:'cal',n:'Calefactor eléctrico',v:'hatch'}];
+const $=id=>document.getElementById(id);
+const svg=$('chart');
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+$('legend').innerHTML=cats.map(c=>`<span><i style="background:${c.v==='hatch'?'repeating-linear-gradient(45deg,var(--ink) 0 2px,transparent 2px 5px)':'var('+c.v+')'};border:1px solid var(--rule)"></i>${c.n}</span>`).join('');
+
+function sim(){
+  const Tm=+$('temp').value,pcn=$('pcn').checked,hab=$('hab').checked,cal=$('cal').checked;
+  const pts=[];
+  for(let i=0;i<96;i++){
+    const h=i/4;
+    const occ=h<7.5||h>21?0:h<8.5?h-7.5:h>20?21-h:1;
+    const T=Tm+5*Math.sin(2*Math.PI*(h-9)/24);
+    const base=18;
+    const ilu=12*occ;
+    const inf=15*occ+(pcn?9:1)*(1-occ);
+    let cli=0,modo='';
+    if(hab){cli=occ>0?20*occ:0;modo=T>=21?'frío':'calor'}
+    else{const c=Math.max(0,T-24)*3,w=Math.max(0,17-T)*2.5;cli=Math.min(40,(c+w))*occ;modo=c>0?'frío':w>0?'calor':''}
+    const cf=cal?8*occ:0;
+    const a=[];
+    if(pcn&&occ===0)a.push({r:'inf',e:8});
+    if(cli>0&&T>=18&&T<=24)a.push({r:'cli',e:cli});
+    if(cf>0&&cli>0&&modo==='calor')a.push({r:'cal',e:cf});
+    pts.push({h,T,v:[base,ilu,inf,cli,cf],a});
+  }
+  return pts;
+}
+
+function draw(){
+  const pts=sim(),W=svg.clientWidth,H=svg.clientHeight;
+  if(!W||!H)return;
+  const narrow=W<520,ml=narrow?34:44,mr=narrow?30:44,mt=34,mb=30;
+  const iw=W-ml-mr,ih=H-mt-mb;
+  const tot=pts.map(p=>p.v.reduce((s,x)=>s+x,0));
+  const ymax=Math.max(60,Math.ceil(Math.max(...tot)/20)*20);
+  const X=h=>ml+h/24*iw,Y=v=>mt+ih-v/ymax*ih;
+  const Tmin=-5,Tmax=45,YT=t=>mt+ih-(t-Tmin)/(Tmax-Tmin)*ih;
+  let s=`<defs><pattern id="hp" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="${css('--bg')}"/><rect width="2.2" height="6" fill="${css('--ink')}"/></pattern></defs>`;
+  for(let v=0;v<=ymax;v+=20)s+=`<line x1="${ml}" x2="${ml+iw}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css('--rule')}"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+  s+=`<text x="${ml}" y="${mt-14}">kW</text>`;
+  pts.forEach((p,i)=>{if(p.a.length)s+=`<rect x="${X(p.h)}" y="${mt}" width="${iw/96+.5}" height="${ih}" fill="${css('--mint')}" opacity=".75"/>`});
+  const med=$('med').checked;
+  if(med){
+    const d=pts.map((p,i)=>`${i?'L':'M'}${X(p.h).toFixed(1)},${Y(tot[i]).toFixed(1)}`).join('');
+    s+=`<path d="${d}L${X(23.75)},${Y(0)}L${X(0)},${Y(0)}Z" fill="${css('--panel')}"/><path d="${d}" fill="none" stroke="${css('--ink')}" stroke-width="2.2"/>`;
+  }else{
+    let low=pts.map(()=>0);
+    cats.forEach((c,k)=>{
+      const up=pts.map((p,i)=>low[i]+p.v[k]);
+      if(up.every((u,i)=>u===low[i])){return}
+      let d=pts.map((p,i)=>`${i?'L':'M'}${X(p.h).toFixed(1)},${Y(up[i]).toFixed(1)}`).join('');
+      for(let i=95;i>=0;i--)d+=`L${X(pts[i].h).toFixed(1)},${Y(low[i]).toFixed(1)}`;
+      s+=`<path d="${d}Z" fill="${c.v==='hatch'?'url(#hp)':css(c.v)}"/>`;
+      low=up;
+    });
+  }
+  const td=pts.map((p,i)=>`${i?'L':'M'}${X(p.h).toFixed(1)},${YT(p.T).toFixed(1)}`).join('');
+  s+=`<path d="${td}" fill="none" stroke="${css('--ink')}" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+  if(!narrow)for(let t=0;t<=40;t+=10)s+=`<text x="${ml+iw+6}" y="${YT(t)+4}">${t}°</text>`;
+  s+=`<text x="${ml+iw}" y="${mt-14}" text-anchor="end">${narrow?'línea: °C':'línea punteada: temperatura exterior (°C)'}</text>`;
+  for(let h=0;h<=24;h+=narrow?6:3)s+=`<text x="${X(h)}" y="${H-8}" text-anchor="middle">${h} h</text>`;
+  svg.innerHTML=s;
+
+  const kwh=tot.reduce((a,b)=>a+b,0)/4;
+  const ev=pts.reduce((a,p)=>a+p.a.reduce((x,y)=>x+y.e,0),0)/4;
+  const hrs=pts.filter(p=>p.a.length).length/4;
+  $('k-total').textContent=Math.round(kwh)+' kWh';
+  $('k-evit').textContent=Math.round(ev)+' kWh';
+  $('k-horas').textContent=(hrs%1?hrs.toFixed(1):hrs)+' h';
+  $('tval').textContent=$('temp').value+' °C';
+  const msg={inf:['Informática fuera de horario','Consumo nocturno de computadoras por encima de la carga base esperada.'],cli:['Climatización sin necesidad','Funciona con temperatura exterior entre 18 y 24 °C.'],cal:['Calefactor y aire en modo calor','Dos sistemas calefaccionan a la vez.']};
+  const seen=new Set();pts.forEach(p=>p.a.forEach(x=>seen.add(x.r)));
+  $('alerts').innerHTML=seen.size?[...seen].map(r=>`<li><b>${msg[r][0]}.</b> ${msg[r][1]}</li>`).join(''):'<li>Sin alertas: el uso coincide con el horario y el clima.</li>';
+}
+['temp','pcn','hab','cal','med'].forEach(id=>$(id).addEventListener('input',draw));
+const ro=new ResizeObserver(draw);ro.observe(svg);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+draw();
+}
+</script>
+</body>
+</html>
